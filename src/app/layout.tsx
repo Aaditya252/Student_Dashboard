@@ -50,15 +50,7 @@ export const metadata: Metadata = {
   description: "Your daily meal management dashboard",
 };
 
-const navItems = [
-  { href: "#", icon: Home, label: "Home" },
-  { href: "#", icon: Utensils, label: "Today’s Menu" },
-  { href: "#", icon: CalendarCheck, label: "Book Meal" },
-  { href: "#", icon: Wallet, label: "Wallet" },
-  { href: "#", icon: MessageSquare, label: "Feedback" },
-  { href: "#", icon: Repeat, label: "Subscriptions" },
-  { href: "#", icon: Star, label: "Mess Reviews" },
-];
+const navItems: { href: string; icon: React.ElementType; label: string }[] = [];
 
 export default function RootLayout({
   children,
