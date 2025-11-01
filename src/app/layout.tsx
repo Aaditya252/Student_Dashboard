@@ -79,7 +79,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <SidebarProvider>
-          <Sidebar variant="inset" side="left" collapsible="icon">
+          <Sidebar variant="inset" side="left" collapsible="offcanvas">
             <SidebarHeader>
               <SmartMessLogo className="size-8 text-primary" />
             </SidebarHeader>
@@ -119,7 +119,7 @@ export default function RootLayout({
           <SidebarInset>
             <header className="flex h-16 items-center justify-between gap-4 border-b bg-transparent px-4 md:px-6">
               <div className="flex items-center gap-4">
-                <SidebarTrigger className="md:hidden">
+                <SidebarTrigger>
                   <Menu className="size-6" />
                   <span className="sr-only">Toggle Sidebar</span>
                 </SidebarTrigger>
