@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "../ui/button";
 import { type Transaction } from "@/lib/types";
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowUp, Download } from "lucide-react";
 import { Separator } from "../ui/separator";
 
 const transactions: Transaction[] = [
@@ -16,11 +16,11 @@ const transactions: Transaction[] = [
   { id: "3", type: "debit", amount: 2, description: "Breakfast" },
 ];
 
-export function WalletCard() {
+export function WalletZone() {
   const balance = 28;
 
   return (
-    <Card>
+    <Card className="backdrop-blur-sm bg-card">
       <CardHeader>
         <CardTitle>My Wallet</CardTitle>
         <CardDescription>Manage your meal credits and view transactions.</CardDescription>

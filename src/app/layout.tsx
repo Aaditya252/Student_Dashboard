@@ -33,6 +33,10 @@ import {
   Utensils,
   Wallet,
   Menu,
+  Palette,
+  Gift,
+  Truck,
+  CookingPot,
 } from "lucide-react";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
@@ -113,7 +117,7 @@ export default function RootLayout({
           </Sidebar>
 
           <SidebarInset>
-            <header className="flex h-16 items-center justify-between gap-4 border-b bg-background px-4 md:px-6">
+            <header className="flex h-16 items-center justify-between gap-4 border-b bg-transparent px-4 md:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger className="md:hidden">
                   <Menu className="size-6" />
@@ -136,7 +140,7 @@ export default function RootLayout({
                 </Button>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="flex items-center gap-2 p-1 h-auto rounded-full">
+                     <Button variant="ghost" className="flex items-center gap-2 p-1 h-auto rounded-full">
                       <Avatar className="h-9 w-9">
                         <AvatarImage
                           src={userAvatar?.imageUrl || "https://picsum.photos/seed/student/100/100"}

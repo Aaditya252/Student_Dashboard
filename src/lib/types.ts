@@ -2,9 +2,9 @@ import { type ImagePlaceholder } from './placeholder-images';
 
 export type Meal = {
   name: string;
+  image?: ImagePlaceholder;
   calories: number;
   nutrition: string;
-  image?: ImagePlaceholder;
 };
 
 export type Transaction = {

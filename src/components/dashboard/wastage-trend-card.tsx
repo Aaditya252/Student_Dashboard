@@ -1,75 +1,78 @@
-"use client";
+"use client"
 
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { TrendingDown } from "lucide-react"
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
+
 import {
   Card,
   CardContent,
+  CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
-import { ChartTooltip, ChartTooltipContent, ChartContainer } from "../ui/chart";
+} from "@/components/ui/card"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart"
 
 const chartData = [
-  { day: "Mon", wastage: 58 },
-  { day: "Tue", wastage: 42 },
-  { day: "Wed", wastage: 65 },
-  { day: "Thu", wastage: 30 },
-  { day: "Fri", wastage: 45 },
-  { day: "Sat", wastage: 22 },
-  { day: "Sun", wastage: 15 },
-];
+    { day: "Monday", meals: 25 },
+    { day: "Tuesday", meals: 22 },
+    { day: "Wednesday", meals: 28 },
+    { day: "Thursday", meals: 20 },
+    { day: "Friday", meals: 15 },
+    { day: "Saturday", meals: 18 },
+    { day: "Sunday", meals: 12 },
+  ]
+  
+  const chartConfig = {
+    meals: {
+      label: "Wasted Meals",
+      color: "hsl(var(--destructive))",
+    },
+  }
 
 export function WastageTrendCard() {
   return (
-    <Card>
+    <Card className="backdrop-blur-sm bg-card">
       <CardHeader>
         <CardTitle>Wastage Trend</CardTitle>
-        <CardDescription>
-          Food wastage in meals over the last 7 days.
-        </CardDescription>
+        <CardDescription>Last 7 Days</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-                <ChartContainer config={{}}>
-                <AreaChart data={chartData} margin={{ left: 0, right: 10, top: 10, bottom: 0 }}>
-                    <defs>
-                        <linearGradient id="wasteGradient" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="hsl(var(--destructive))" stopOpacity={0.8}/>
-                            <stop offset="95%" stopColor="hsl(var(--success))" stopOpacity={0.1}/>
-                        </linearGradient>
-                    </defs>
-                    <CartesianGrid vertical={false} strokeDasharray="3 3" />
-                    <XAxis
-                        dataKey="day"
-                        tickLine={false}
-                        axisLine={false}
-                        tickMargin={8}
-                        tickFormatter={(value) => value.slice(0, 3)}
-                    />
-                    <YAxis tickLine={false} axisLine={false} tickMargin={8} unit="%" />
-                    <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
-                    <Area
-                        dataKey="wastage"
-                        type="monotone"
-                        stroke="hsl(var(--destructive))"
-                        strokeWidth={2}
-                        fillOpacity={1}
-                        fill="url(#wasteGradient)"
-                    />
-                </AreaChart>
-                </ChartContainer>
-            </ResponsiveContainer>
-        </div>
+        <ChartContainer config={chartConfig} className="h-[150px] w-full">
+          <BarChart accessibilityLayer data={chartData}>
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey="day"
+              tickLine={false}
+              tickMargin={10}
+              axisLine={false}
+              tickFormatter={(value) => value.slice(0, 3)}
+            />
+            <YAxis hide/>
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent hideLabel indicator="line" />}
+            />
+            <Bar dataKey="meals" fill="var(--color-meals)" radius={8} />
+          </BarChart>
+        </ChartContainer>
       </CardContent>
+      <CardFooter>
+        <div className="flex w-full items-start gap-2 text-sm">
+          <div className="grid gap-2">
+            <div className="flex items-center gap-2 font-medium leading-none">
+              Trending down by 5.2% this week <TrendingDown className="h-4 w-4" />
+            </div>
+            <div className="flex items-center gap-2 leading-none text-muted-foreground">
+              January - June 2024
+            </div>
+          </div>
+        </div>
+      </CardFooter>
     </Card>
-  );
+  )
 }

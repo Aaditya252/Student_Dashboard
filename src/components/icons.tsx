@@ -88,3 +88,23 @@ export function DinnerIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export const CookingPot = (props: SVGProps<SVGSVGElement>) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    <path d="M2 12v4a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4v-4" />
+    <path d="M6 12h12" />
+    <path d="M6 4h.01" />
+    <path d="M10 4h.01" />
+    <path d="M14 4h.01" />
+    <path d="M18 4h.01" />
+  </svg>
+);

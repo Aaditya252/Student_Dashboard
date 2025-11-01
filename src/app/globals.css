@@ -6,7 +6,7 @@
   :root {
     --background: 271 100% 97%;
     --foreground: 275 100% 14%;
-    --card: 0 0% 100%;
+    --card: 0 0% 100% / 0.6;
     --card-foreground: 275 100% 14%;
     --popover: 0 0% 100%;
     --popover-foreground: 275 100% 14%;
@@ -46,7 +46,7 @@
   .dark {
     --background: 275 100% 8%;
     --foreground: 271 100% 97%;
-    --card: 277 80% 12%;
+    --card: 277 80% 12% / 0.6;
     --card-foreground: 271 100% 97%;
     --popover: 275 100% 8%;
     --popover-foreground: 271 100% 97%;
@@ -90,5 +90,9 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: linear-gradient(to top, #fbc2eb 0%, #a6c1ee 100%);
+  }
+  .dark body {
+    background-image: linear-gradient(to top, #30cfd0 0%, #330867 100%);
   }
 }

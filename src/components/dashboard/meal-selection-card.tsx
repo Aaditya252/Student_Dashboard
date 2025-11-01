@@ -35,51 +35,51 @@ const meals: Record<string, Meal> = {
 };
 
 const MealTabContent = ({ meal }: { meal: Meal }) => (
-  <div className="grid grid-cols-1 gap-4 sm:grid-cols-5">
-    <div className="sm:col-span-2">
-      {meal.image && (
-        <Image
-          src={meal.image.imageUrl}
-          alt={meal.name}
-          width={300}
-          height={200}
-          className="aspect-video w-full rounded-lg object-cover"
-          data-ai-hint={meal.image.imageHint}
-        />
-      )}
-    </div>
-    <div className="flex flex-col justify-between sm:col-span-3">
-      <div>
-        <h3 className="font-headline text-xl font-semibold">{meal.name}</h3>
-        <div className="mt-2 flex items-center gap-4 text-sm text-muted-foreground">
-          <span className="flex items-center gap-1.5">
-            <Flame className="size-4 text-warning" />
-            {meal.calories} kcal
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Zap className="size-4 text-warning" />
-            {meal.nutrition}
-          </span>
-        </div>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-5">
+      <div className="sm:col-span-2">
+        {meal.image && (
+          <Image
+            src={meal.image.imageUrl}
+            alt={meal.name}
+            width={300}
+            height={200}
+            className="aspect-video w-full rounded-lg object-cover"
+            data-ai-hint={meal.image.imageHint}
+          />
+        )}
       </div>
-      <Button variant="outline" className="mt-4 w-full sm:w-auto">
-        <Star className="mr-2 size-4" />
-        Rate this meal
-      </Button>
+      <div className="flex flex-col justify-between sm:col-span-3">
+        <div>
+          <h3 className="font-headline text-xl font-semibold">{meal.name}</h3>
+          <div className="mt-2 flex items-center gap-4 text-sm text-muted-foreground">
+              <span className="flex items-center gap-1.5">
+                  <Flame className="size-4 text-warning" />
+                  {meal.calories} kcal
+              </span>
+              <span className="flex items-center gap-1.5">
+                  <Zap className="size-4 text-warning" />
+                  {meal.nutrition}
+              </span>
+          </div>
+        </div>
+        <Button variant="outline" className="mt-4 w-full sm:w-auto">
+          <Star className="mr-2 size-4" />
+          Rate this meal
+        </Button>
+      </div>
     </div>
-  </div>
-);
+  );
 
-export function TodaysMenuCard() {
+export function MealSelectionCard() {
   return (
-    <Card className="overflow-hidden">
-      <CardHeader>
-        <CardTitle>Today&apos;s Menu</CardTitle>
-        <CardDescription>
-          Check out the delicious and nutritious meals available today.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+    <Card className="overflow-hidden backdrop-blur-sm bg-card">
+        <CardHeader>
+          <CardTitle>Today's Menu</CardTitle>
+          <CardDescription>
+            Check out the delicious and nutritious meals available today.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
         <Tabs defaultValue="breakfast">
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="breakfast" className="gap-2">
