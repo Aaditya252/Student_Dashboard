@@ -115,11 +115,9 @@ export default function RootLayout({
           <SidebarInset>
             <header className="flex h-16 items-center justify-between gap-4 border-b bg-background px-4 md:px-6">
               <div className="flex items-center gap-4">
-                <SidebarTrigger asChild className="md:hidden">
-                   <Button variant="ghost" size="icon">
-                      <Menu className="size-6" />
-                      <span className="sr-only">Toggle Sidebar</span>
-                   </Button>
+                <SidebarTrigger className="md:hidden">
+                  <Menu className="size-6" />
+                  <span className="sr-only">Toggle Sidebar</span>
                 </SidebarTrigger>
                 <h1 className="font-headline text-xl font-semibold md:text-2xl">
                   Dashboard
