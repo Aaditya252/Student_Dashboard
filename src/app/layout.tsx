@@ -19,6 +19,7 @@ import { SmartMessLogo } from "@/components/icons";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import React from "react";
 import { FloatingFood } from "@/components/floating-food";
+import { BackgroundAnimation } from "@/components/background-animation";
 
 export const metadata: Metadata = {
   title: "SmartMess Student Hub",
@@ -43,6 +44,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
+        <BackgroundAnimation />
         <FloatingFood />
         <div className="flex min-h-screen w-full flex-col">
           <header className="flex h-16 items-center justify-between gap-4 border-b bg-transparent px-4 md:px-6">
