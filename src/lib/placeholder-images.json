@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "breakfast-1",
+      "description": "A stack of fluffy pancakes with syrup and fresh berries.",
+      "imageUrl": "https://images.unsplash.com/photo-1721027322774-b1479ea07627?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwYW5jYWtlcyUyMHN5cnVwfGVufDB8fHx8MTc2MjAwMzcwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pancakes syrup"
+    },
+    {
+      "id": "lunch-1",
+      "description": "A healthy salad bowl with avocado, tomatoes, and greens.",
+      "imageUrl": "https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzYWxhZCUyMGJvd2x8ZW58MHx8fHwxNzYxOTk0Mzk5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "salad bowl"
+    },
+    {
+      "id": "dinner-1",
+      "description": "A delicious bowl of chicken curry with rice.",
+      "imageUrl": "https://images.unsplash.com/photo-1666251214795-a1296307d29c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjdXJyeSUyMHJpY2V8ZW58MHx8fHwxNzYyMDIxMDUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "curry rice"
+    },
+    {
+      "id": "student-avatar",
+      "description": "Avatar for a student user.",
+      "imageUrl": "https://images.unsplash.com/photo-1729824186570-4d4aede00043?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwYXZhdGFyfGVufDB8fHx8MTc2MjAwODkzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student avatar"
+    }
+  ]
 }
