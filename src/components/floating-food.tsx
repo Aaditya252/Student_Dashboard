@@ -36,10 +36,19 @@ const foodItems = [
     initialY: 80,
     depth: 0.4,
   },
+  {
+    src: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzYWxhZCUyMGJvd2x8ZW58MHx8fHwxNzYyMDIxMjE5fDA&ixlib=rb-4.1.0&q=80&w=2048",
+    alt: "Another Salad Bowl",
+    size: 200,
+    initialX: 70,
+    initialY: 10,
+    depth: 0.3,
+  },
 ];
 
 export function FloatingFood() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [scrollPosition, setScrollPosition] = useState(0);
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -49,10 +58,17 @@ export function FloatingFood() {
       setMousePosition({ x: event.clientX, y: event.clientY });
     };
 
+    const handleScroll = () => {
+      setScrollPosition(window.scrollY);
+    };
+
     window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("scroll", handleScroll);
+
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
@@ -67,7 +83,8 @@ export function FloatingFood() {
     <div className="fixed inset-0 -z-10 h-full w-full overflow-hidden">
       {foodItems.map((food) => {
         const moveX = (mousePosition.x / windowWidth - 0.5) * food.depth * 100;
-        const moveY = (mousePosition.y / windowHeight - 0.5) * food.depth * 100;
+        const moveY = ((mousePosition.y - scrollPosition) / windowHeight - 0.5) * food.depth * 100;
+        const scrollY = scrollPosition * food.depth * 0.5;
 
         return (
           <div
@@ -78,7 +95,7 @@ export function FloatingFood() {
               height: `${food.size}px`,
               left: `${food.initialX}%`,
               top: `${food.initialY}%`,
-              transform: `translate(${moveX}px, ${moveY}px)`,
+              transform: `translate(${moveX}px, ${moveY + scrollY}px)`,
               transition: 'transform 0.1s linear'
             }}
           >
