@@ -10,38 +10,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@/components/ui/sidebar";
-import {
   Bell,
-  CalendarCheck,
   ChevronDown,
-  Home,
-  LogOut,
-  MessageSquare,
-  Repeat,
-  Star,
-  Utensils,
-  Wallet,
   Menu,
-  Palette,
-  Gift,
-  Truck,
-  CookingPot,
 } from "lucide-react";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { SmartMessLogo } from "@/components/icons";
-import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import React from "react";
 
@@ -49,8 +24,6 @@ export const metadata: Metadata = {
   title: "SmartMess Student Hub",
   description: "Your daily meal management dashboard",
 };
-
-const navItems: { href: string; icon: React.ElementType; label: string }[] = [];
 
 export default function RootLayout({
   children,
@@ -70,98 +43,51 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <SidebarProvider>
-          <Sidebar variant="inset" side="left" collapsible="offcanvas">
-            <SidebarHeader>
+        <div className="flex min-h-screen w-full flex-col">
+          <header className="flex h-16 items-center justify-between gap-4 border-b bg-transparent px-4 md:px-6">
+            <div className="flex items-center gap-4">
               <SmartMessLogo className="size-8 text-primary" />
-            </SidebarHeader>
-            <SidebarContent>
-              <SidebarMenu>
-                {navItems.map((item, index) => (
-                  <SidebarMenuItem key={item.label}>
-                    <SidebarMenuButton
-                      href={item.href}
-                      isActive={index === 0}
-                      tooltip={item.label}
-                      asChild
-                    >
-                      <Link href={item.href}>
-                        <item.icon />
-                        <span>{item.label}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarContent>
-            <SidebarFooter>
-              <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton href="#" tooltip="Logout" asChild>
-                    <Link href="#">
-                      <LogOut />
-                      <span>Logout</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarFooter>
-          </Sidebar>
+              <h1 className="font-headline text-xl font-semibold md:text-2xl">
+                Dashboard
+              </h1>
+            </div>
 
-          <SidebarInset>
-            <header className="flex h-16 items-center justify-between gap-4 border-b bg-transparent px-4 md:px-6">
-              <div className="flex items-center gap-4">
-                <SidebarTrigger>
-                  <Menu className="size-6" />
-                  <span className="sr-only">Toggle Sidebar</span>
-                </SidebarTrigger>
-                <h1 className="font-headline text-xl font-semibold md:text-2xl">
-                  Dashboard
-                </h1>
+            <div className="flex items-center gap-2 md:gap-4">
+              <div className="hidden items-center gap-2 md:flex">
+                <Button variant="outline" size="sm">Book Today’s Meal</Button>
+                <Button variant="outline" size="sm">View Menu</Button>
+                <Button size="sm">Give Feedback</Button>
               </div>
-
-              <div className="flex items-center gap-2 md:gap-4">
-                <div className="hidden items-center gap-2 md:flex">
-                  <Button variant="outline" size="sm">Book Today’s Meal</Button>
-                  <Button variant="outline" size="sm">View Menu</Button>
-                  <Button size="sm">Give Feedback</Button>
-                </div>
-                <Button variant="ghost" size="icon">
-                  <Bell className="h-5 w-5" />
-                  <span className="sr-only">Notifications</span>
-                </Button>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                     <Button variant="ghost" className="flex items-center gap-2 p-1 h-auto rounded-full">
-                      <Avatar className="h-9 w-9">
-                        <AvatarImage
-                          src={userAvatar?.imageUrl || "https://picsum.photos/seed/student/100/100"}
-                          alt={userAvatar?.description || "User"}
-                          data-ai-hint={userAvatar?.imageHint || "student avatar"}
-                        />
-                        <AvatarFallback>JD</AvatarFallback>
-                      </Avatar>
-                       <span className="hidden lg:inline">Jane Doe</span>
-                      <ChevronDown className="hidden h-4 w-4 lg:inline" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem>Profile</DropdownMenuItem>
-                    <DropdownMenuItem>Settings</DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem>
-                      <LogOut className="mr-2 h-4 w-4" />
-                      Logout
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-            </header>
-            <main className="flex-1 overflow-auto p-4 md:p-6">{children}</main>
-          </SidebarInset>
-        </SidebarProvider>
+              <Button variant="ghost" size="icon">
+                <Bell className="h-5 w-5" />
+                <span className="sr-only">Notifications</span>
+              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                   <Button variant="ghost" className="flex items-center gap-2 p-1 h-auto rounded-full">
+                    <Avatar className="h-9 w-9">
+                      <AvatarImage
+                        src={userAvatar?.imageUrl || "https://picsum.photos/seed/student/100/100"}
+                        alt={userAvatar?.description || "User"}
+                        data-ai-hint={userAvatar?.imageHint || "student avatar"}
+                      />
+                      <AvatarFallback>JD</AvatarFallback>
+                    </Avatar>
+                     <span className="hidden lg:inline">Jane Doe</span>
+                    <ChevronDown className="hidden h-4 w-4 lg:inline" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem>Profile</DropdownMenuItem>
+                  <DropdownMenuItem>Settings</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          </header>
+          <main className="flex-1 overflow-auto p-4 md:p-6">{children}</main>
+        </div>
         <Toaster />
       </body>
     </html>
