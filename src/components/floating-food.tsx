@@ -5,25 +5,25 @@ import Image from "next/image";
 
 const foodItems = [
   {
-    src: "https://images.unsplash.com/photo-1662714208483-3480ccd2de39?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2FsYWQlMjBib3dsfGVufDB8fHx8MTc2MTk5NDM5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+    src: "https://images.unsplash.com/photo-1662714208483-3480ccd2de39?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2FsYWQlMjBib3dsfGVufDB8fHx8MTc2MTk5NDM5OXww&ixlib=rb-4.1.0&q=80&w=2048",
     alt: "Salad Bowl",
-    size: 120,
+    size: 140,
     initialX: 10,
     initialY: 20,
     depth: 0.2,
   },
   {
-    src: "https://images.unsplash.com/photo-1694953593181-6ce423500712?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjdXJyeSUyMHJpY2V8ZW58MHx8fHwxNzYyMDIxMDUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    src: "https://images.unsplash.com/photo-1694953593181-6ce423500712?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjdXJyeSUyMHJpY2V8ZW58MHx8fHwxNzYyMDIxMDUxfDA&ixlib=rb-4.1.0&q=80&w=2048",
     alt: "Rice Plate",
-    size: 150,
+    size: 180,
     initialX: 80,
     initialY: 60,
     depth: 0.6,
   },
   {
-    src: "https://images.unsplash.com/photo-1554521948-6891dbc1cde7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGFuY2FrZXMlMjBzeXJ1cHxlbnwwfHx8fDE3NjIwMDM3MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    src: "https://images.unsplash.com/photo-1554521948-6891dbc1cde7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGFuY2FrZXMlMjBzeXJ1cHxlbnwwfHx8fDE3NjIwMDM3MDl8MA&ixlib=rb-4.1.0&q=80&w=2048",
     alt: "Pancakes",
-    size: 100,
+    size: 120,
     initialX: 30,
     initialY: 70,
     depth: 0.9,
@@ -56,7 +56,7 @@ export function FloatingFood() {
   const windowHeight = window.innerHeight;
 
   return (
-    <div className="absolute inset-0 -z-10 h-full w-full overflow-hidden">
+    <div className="fixed inset-0 -z-10 h-full w-full overflow-hidden">
       {foodItems.map((food) => {
         const moveX = (mousePosition.x / windowWidth - 0.5) * food.depth * 100;
         const moveY = (mousePosition.y / windowHeight - 0.5) * food.depth * 100;
@@ -77,9 +77,9 @@ export function FloatingFood() {
             <Image
               src={food.src}
               alt={food.alt}
-              layout="fill"
-              objectFit="contain"
-              className="rounded-full shadow-2xl"
+              fill
+              className="rounded-full shadow-2xl object-cover"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
           </div>
         );
