@@ -20,7 +20,7 @@ export function WalletZone() {
   const balance = 28;
 
   return (
-    <Card className="backdrop-blur-sm bg-card">
+    <Card className="backdrop-blur-sm bg-card/80">
       <CardHeader>
         <CardTitle>My Wallet</CardTitle>
         <CardDescription>Manage your meal credits and view transactions.</CardDescription>

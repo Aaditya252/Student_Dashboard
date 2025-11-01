@@ -16,7 +16,7 @@ export function FeedbackRatingsCard() {
     const [rating, setRating] = useState(0);
 
   return (
-    <Card className="backdrop-blur-sm bg-card">
+    <Card className="backdrop-blur-sm bg-card/80">
       <CardHeader>
         <CardTitle>Feedback & Ratings</CardTitle>
         <CardDescription>How was your last meal?</CardDescription>

@@ -17,7 +17,7 @@ export function TipJarCard() {
     const [selectedTip, setSelectedTip] = useState<number | null>(null);
 
   return (
-    <Card className="backdrop-blur-sm bg-card">
+    <Card className="backdrop-blur-sm bg-card/80">
       <CardHeader>
         <CardTitle>Tip Jar</CardTitle>
         <CardDescription>Show some love to our amazing staff!</CardDescription>

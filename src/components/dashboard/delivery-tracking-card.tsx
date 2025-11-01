@@ -12,7 +12,7 @@ import { Truck } from "lucide-react";
 export function DeliveryTrackingCard() {
 
   return (
-    <Card className="backdrop-blur-sm bg-card">
+    <Card className="backdrop-blur-sm bg-card/80">
       <CardHeader>
         <CardTitle>Delivery Tracking</CardTitle>
         <CardDescription>Your tiffin is on the way!</CardDescription>

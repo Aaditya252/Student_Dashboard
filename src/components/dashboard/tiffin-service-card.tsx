@@ -12,7 +12,7 @@ import { Label } from "../ui/label";
 
 export function TiffinServiceCard() {
   return (
-    <Card className="backdrop-blur-sm bg-card">
+    <Card className="backdrop-blur-sm bg-card/80">
       <CardHeader>
         <CardTitle>Tiffin Service</CardTitle>
         <CardDescription>Manage your subscription and deliveries.</CardDescription>

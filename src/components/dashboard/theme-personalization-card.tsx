@@ -14,7 +14,7 @@ import { Input } from "../ui/input";
 
 export function ThemePersonalizationCard() {
   return (
-    <Card className="backdrop-blur-sm bg-card">
+    <Card className="backdrop-blur-sm bg-card/80">
       <CardHeader>
         <CardTitle>Color Theme</CardTitle>
         <CardDescription>Personalize your dashboard's look and feel.</CardDescription>

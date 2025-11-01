@@ -36,7 +36,7 @@ const chartData = [
 
 export function WastageTrendCard() {
   return (
-    <Card className="backdrop-blur-sm bg-card">
+    <Card className="backdrop-blur-sm bg-card/80">
       <CardHeader>
         <CardTitle>Wastage Trend</CardTitle>
         <CardDescription>Last 7 Days</CardDescription>

@@ -72,7 +72,7 @@ const MealTabContent = ({ meal }: { meal: Meal }) => (
 
 export function MealSelectionCard() {
   return (
-    <Card className="overflow-hidden backdrop-blur-sm bg-card">
+    <Card className="overflow-hidden backdrop-blur-sm bg-card/80">
         <CardHeader>
           <CardTitle>Today's Menu</CardTitle>
           <CardDescription>

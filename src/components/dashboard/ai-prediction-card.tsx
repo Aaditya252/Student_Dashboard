@@ -65,7 +65,7 @@ export function AiPredictionCard() {
   };
 
   return (
-    <Card className="backdrop-blur-sm bg-card">
+    <Card className="backdrop-blur-sm bg-card/80">
       <CardHeader>
         <CardTitle>AI-Powered Predictions</CardTitle>
         <CardDescription>
