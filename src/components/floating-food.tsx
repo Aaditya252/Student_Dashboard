@@ -28,6 +28,14 @@ const foodItems = [
     initialY: 70,
     depth: 0.9,
   },
+  {
+    src: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzYWxhZCUyMGJvd2x8ZW58MHx8fHwxNzYyMDIxMjE5fDA&ixlib=rb-4.1.0&q=80&w=2048",
+    alt: "Fresh Salad Bowl",
+    size: 160,
+    initialX: 5,
+    initialY: 80,
+    depth: 0.4,
+  },
 ];
 
 export function FloatingFood() {
