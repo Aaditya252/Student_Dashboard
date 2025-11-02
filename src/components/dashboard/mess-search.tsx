@@ -1,27 +1,33 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Search, Loader2, MapPin } from 'lucide-react';
+import { Search, Loader2, MapPin, AlertCircle } from 'lucide-react';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export function MessSearch() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  
-  // Placeholder for messes data
-  const messes = [
-    { id: '1', name: 'Annpurna Mess', address: '123, Piplod, Surat', distance: '1.2km' },
-    { id: '2', name: 'Gujarat Tiffins', address: '45, Adajan, Surat', distance: '2.5km' },
-    { id: '3', name: 'Student Mess', address: '7, Vesu, Surat', distance: '3.1km' },
-  ];
+  const [isSearching, setIsSearching] = useState(false);
+
+  const firestore = useFirestore();
+  const messesCollection = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'messes') : null),
+    [firestore]
+  );
+  const { data: messes, isLoading, error } = useCollection(messesCollection);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    // Logic to handle search will be implemented here
+    setIsSearching(true);
+    // In a real implementation, you would use the searchQuery to filter results.
+    // For now, it just simulates a search.
     console.log('Searching for:', searchQuery);
+    setTimeout(() => setIsSearching(false), 1000);
   };
 
   return (
@@ -43,9 +49,9 @@ export function MessSearch() {
             variant="ghost"
             size="icon"
             className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
-            disabled={isLoading}
+            disabled={isSearching || isLoading}
           >
-            {isLoading ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" />}
+            {isSearching ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" />}
             <span className="sr-only">Search</span>
           </Button>
         </form>
@@ -64,20 +70,44 @@ export function MessSearch() {
 
         <div className="space-y-3">
             <h4 className="font-medium">Nearby Messes</h4>
-            {messes.length > 0 ? (
+            {isLoading && (
+                 <ul className="space-y-2">
+                    {[...Array(3)].map((_, i) => (
+                        <li key={i} className="flex items-start gap-3 p-3 rounded-lg bg-background/50">
+                            <Skeleton className="size-5 mt-1 rounded-full"/>
+                            <div className="w-full space-y-2">
+                                <Skeleton className="h-4 w-1/3"/>
+                                <Skeleton className="h-3 w-2/3"/>
+                            </div>
+                            <Skeleton className="h-4 w-12"/>
+                        </li>
+                    ))}
+                 </ul>
+            )}
+            {!isLoading && error && (
+              <div className="text-sm text-destructive-foreground bg-destructive/80 p-3 rounded-md flex items-center gap-3">
+                <AlertCircle className="size-5" />
+                <p>Could not load messes. Check your connection or security rules.</p>
+              </div>
+            )}
+            {!isLoading && !error && messes && messes.length > 0 ? (
                  <ul className="space-y-2">
                     {messes.map((mess) => (
-                        <li key={mess.id} className="flex items-start gap-3 p-3 rounded-lg bg-background/50">
+                        <li key={mess.id} className="flex items-start gap-3 p-3 rounded-lg bg-background/50 hover:bg-background/70 transition-colors">
                             <MapPin className="size-5 mt-1 text-primary"/>
                             <div>
                                 <p className="font-semibold">{mess.name}</p>
                                 <p className="text-sm text-muted-foreground">{mess.address}</p>
                             </div>
-                            <span className="ml-auto text-sm font-medium text-primary">{mess.distance}</span>
+                             <span className="ml-auto text-sm font-medium text-primary whitespace-nowrap">
+                                {/* Placeholder for distance */}
+                                {`${(Math.random() * 5).toFixed(1)} km`}
+                            </span>
                         </li>
                     ))}
                  </ul>
-            ) : (
+            ) : null}
+             {!isLoading && !error && (!messes || messes.length === 0) && (
                 <p className="text-sm text-muted-foreground text-center py-4">No messes found nearby.</p>
             )}
         </div>
