@@ -5,10 +5,12 @@ import { useState, useMemo } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Search, Loader2, MapPin, AlertCircle } from 'lucide-react';
+import { Search, Loader2, MapPin, AlertCircle, KeyRound } from 'lucide-react';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
+
+const MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
 export function MessSearch() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -30,6 +32,8 @@ export function MessSearch() {
     setTimeout(() => setIsSearching(false), 1000);
   };
 
+  const isApiKeyMissing = !MAPS_API_KEY || MAPS_API_KEY === 'YOUR_API_KEY_HERE';
+
   return (
     <Card className="backdrop-blur-sm bg-card/80">
       <CardHeader>
@@ -43,30 +47,42 @@ export function MessSearch() {
             className="pr-10"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
+            disabled={isApiKeyMissing}
           />
           <Button
             type="submit"
             variant="ghost"
             size="icon"
             className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
-            disabled={isSearching || isLoading}
+            disabled={isSearching || isLoading || isApiKeyMissing}
           >
             {isSearching ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" />}
             <span className="sr-only">Search</span>
           </Button>
         </form>
 
-        <div className="aspect-video w-full rounded-lg overflow-hidden border">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119207.2798033742!2d72.9463728135836!3d21.15549772392437!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04e59411d1563%3A0xfe4558290938b042!2sSurat%2C%20Gujarat%2C%20India!5e0!3m2!1sen!2sus!4v1722369792478!5m2!1sen!2sus"
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            allowFullScreen={true}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
+        {isApiKeyMissing ? (
+          <div className="aspect-video w-full rounded-lg border bg-muted/30 flex flex-col items-center justify-center p-4 text-center">
+             <KeyRound className="size-10 text-muted-foreground mb-4" />
+            <h3 className="font-semibold text-lg mb-1">Google Maps API Key Missing</h3>
+            <p className="text-sm text-muted-foreground">
+              To enable map functionality, please add your Google Maps API key to the 
+              <code className="bg-primary/10 text-primary p-1 rounded-sm text-xs">next.config.ts</code> file.
+            </p>
+          </div>
+        ) : (
+            <div className="aspect-video w-full rounded-lg overflow-hidden border">
+                <iframe
+                    src={`https://www.google.com/maps/embed/v1/place?key=${MAPS_API_KEY}&q=Surat,Gujarat,India`}
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen={true}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                ></iframe>
+            </div>
+        )}
 
         <div className="space-y-3">
             <h4 className="font-medium">Nearby Messes</h4>
