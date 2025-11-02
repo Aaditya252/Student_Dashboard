@@ -1,0 +1,507 @@
+{
+  "entities": {
+    "Student": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Student",
+      "type": "object",
+      "description": "Represents a student using the SmartMess platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Student entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The student's full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The student's email address.",
+          "format": "email"
+        },
+        "walletId": {
+          "type": "string",
+          "description": "Reference to the Wallet entity. (Relationship: Student 1:1 Wallet)"
+        },
+        "subscriptionIds": {
+          "type": "array",
+          "description": "References to Subscriptions. (Relationship: Student 1:N Subscription)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "walletId"
+      ]
+    },
+    "Menu": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Menu",
+      "type": "object",
+      "description": "Represents a menu for a specific day.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Menu entity."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date for which the menu is valid.",
+          "format": "date-time"
+        },
+        "breakfastItems": {
+          "type": "array",
+          "description": "Array of breakfast item IDs.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lunchItems": {
+          "type": "array",
+          "description": "Array of lunch item IDs.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dinnerItems": {
+          "type": "array",
+          "description": "Array of dinner item IDs.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "breakfastItems",
+        "lunchItems",
+        "dinnerItems"
+      ]
+    },
+    "MenuItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MenuItem",
+      "type": "object",
+      "description": "Represents a single item on the menu.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the MenuItem entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the menu item."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the menu item."
+        },
+        "calories": {
+          "type": "number",
+          "description": "The number of calories in the menu item."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of image.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "calories"
+      ]
+    },
+    "Wallet": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Wallet",
+      "type": "object",
+      "description": "Represents a student's wallet, containing meal credits.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Wallet entity."
+        },
+        "balance": {
+          "type": "number",
+          "description": "The current balance of meal credits in the wallet."
+        },
+        "transactionIds": {
+          "type": "array",
+          "description": "References to Transactions. (Relationship: Wallet 1:N Transaction)",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "balance"
+      ]
+    },
+    "Transaction": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Transaction",
+      "type": "object",
+      "description": "Represents a transaction that affects the wallet balance.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Transaction entity."
+        },
+        "walletId": {
+          "type": "string",
+          "description": "Reference to Wallet. (Relationship: Wallet 1:N Transaction)"
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount of the transaction (positive for credit, negative for debit)."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date and time of the transaction.",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the transaction."
+        }
+      },
+      "required": [
+        "id",
+        "walletId",
+        "amount",
+        "date",
+        "description"
+      ]
+    },
+    "Feedback": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Feedback",
+      "type": "object",
+      "description": "Represents feedback given by a student on a meal or mess.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Feedback entity."
+        },
+        "studentId": {
+          "type": "string",
+          "description": "Reference to Student. (Relationship: Student 1:N Feedback)"
+        },
+        "menuItemId": {
+          "type": "string",
+          "description": "Reference to MenuItem. (Relationship: MenuItem 1:N Feedback)"
+        },
+        "rating": {
+          "type": "number",
+          "description": "The rating given by the student (e.g., on a scale of 1 to 5)."
+        },
+        "comment": {
+          "type": "string",
+          "description": "Any additional comments provided by the student."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date and time the feedback was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "studentId",
+        "menuItemId",
+        "rating",
+        "date"
+      ]
+    },
+    "Subscription": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Subscription",
+      "type": "object",
+      "description": "Represents a meal subscription for a student.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Subscription entity."
+        },
+        "studentId": {
+          "type": "string",
+          "description": "Reference to Student. (Relationship: Student 1:N Subscription)"
+        },
+        "startDate": {
+          "type": "string",
+          "description": "The start date of the subscription.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "The end date of the subscription.",
+          "format": "date-time"
+        },
+        "mealCredits": {
+          "type": "number",
+          "description": "Total amount of meal credits."
+        }
+      },
+      "required": [
+        "id",
+        "studentId",
+        "startDate",
+        "endDate"
+      ]
+    },
+    "Mess": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Mess",
+      "type": "object",
+      "description": "Represents a mess location.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Mess entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the mess."
+        },
+        "address": {
+          "type": "string",
+          "description": "Address of the mess."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Latitude coordinate of the mess location."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude coordinate of the mess location."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "address",
+        "latitude",
+        "longitude"
+      ]
+    },
+    "MealPrediction": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MealPrediction",
+      "type": "object",
+      "description": "Represents the AI prediction for meal consumption.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the MealPrediction entity."
+        },
+        "menuId": {
+          "type": "string",
+          "description": "Reference to the Menu entity for which the prediction is made."
+        },
+        "mealsPrepared": {
+          "type": "number",
+          "description": "The number of meals prepared for the menu."
+        },
+        "mealsConsumed": {
+          "type": "number",
+          "description": "The predicted number of meals to be consumed."
+        },
+        "mealsWasted": {
+          "type": "number",
+          "description": "The predicted number of meals to be wasted."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date and time the meal prediction was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "menuId",
+        "mealsPrepared",
+        "mealsConsumed",
+        "mealsWasted"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "Student",
+          "schema": {
+            "$ref": "#/backend/entities/Student"
+          },
+          "description": "Represents a student.  Serves as the root for student-owned subcollections.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the student."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/wallets/{walletId}",
+        "definition": {
+          "entityName": "Wallet",
+          "schema": {
+            "$ref": "#/backend/entities/Wallet"
+          },
+          "description": "Represents a student's wallet.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the student."
+            },
+            {
+              "name": "walletId",
+              "description": "The unique identifier for the wallet."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/transactions/{transactionId}",
+        "definition": {
+          "entityName": "Transaction",
+          "schema": {
+            "$ref": "#/backend/entities/Transaction"
+          },
+          "description": "Represents a transaction for a student's wallet.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the student."
+            },
+            {
+              "name": "transactionId",
+              "description": "The unique identifier for the transaction."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/subscriptions/{subscriptionId}",
+        "definition": {
+          "entityName": "Subscription",
+          "schema": {
+            "$ref": "#/backend/entities/Subscription"
+          },
+          "description": "Represents a subscription for a student.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the student."
+            },
+            {
+              "name": "subscriptionId",
+              "description": "The unique identifier for the subscription."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/feedback/{feedbackId}",
+        "definition": {
+          "entityName": "Feedback",
+          "schema": {
+            "$ref": "#/backend/entities/Feedback"
+          },
+          "description": "Represents feedback from a student. Stores studentId.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the student."
+            },
+            {
+              "name": "feedbackId",
+              "description": "The unique identifier for the feedback."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/menus/{menuId}",
+        "definition": {
+          "entityName": "Menu",
+          "schema": {
+            "$ref": "#/backend/entities/Menu"
+          },
+          "description": "Represents a menu for a specific day.",
+          "params": [
+            {
+              "name": "menuId",
+              "description": "The unique identifier for the menu."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/menu_items/{menuItemId}",
+        "definition": {
+          "entityName": "MenuItem",
+          "schema": {
+            "$ref": "#/backend/entities/MenuItem"
+          },
+          "description": "Represents a single item on the menu.",
+          "params": [
+            {
+              "name": "menuItemId",
+              "description": "The unique identifier for the menu item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/messes/{messId}",
+        "definition": {
+          "entityName": "Mess",
+          "schema": {
+            "$ref": "#/backend/entities/Mess"
+          },
+          "description": "Represents a mess location with geo-coordinates.",
+          "params": [
+            {
+              "name": "messId",
+              "description": "The unique identifier for the mess."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/meal_predictions/{mealPredictionId}",
+        "definition": {
+          "entityName": "MealPrediction",
+          "schema": {
+            "$ref": "#/backend/entities/MealPrediction"
+          },
+          "description": "Represents a prediction of meal consumption.",
+          "params": [
+            {
+              "name": "mealPredictionId",
+              "description": "The unique identifier for the meal prediction."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support the SmartMess platform, focusing on student-related data, menus, transactions, and real-time mess discovery. It prioritizes authorization independence and query performance, especially for location-based searches. Authorization is primarily path-based (for user-specific data) or relies on denormalized membership maps. The mess data structure supports geoqueries with low latency.\n\n*   **Authorization Independence:** The design avoids hierarchical authorization dependencies by denormalizing authorization-related data where necessary. For example, if access to feedback depended on the student's subscription status, that status would be denormalized into the Feedback document.  The `Mess` collection stores all data required to display location information, name, and address reducing the number of queries for the front end.\n*   **Structural Segregation:** User-specific data (like wallets, transactions, subscriptions, and feedback) are stored under the `/users/{userId}` path, ensuring that all documents in those collections share the same security requirements (i.e., only the user can access them).  The `messes` collection, conversely, is at the root level because the requirements are the same for all `mess` documents.\n*   **Access Modeling:**\n    *   Private Data: User-owned data (wallets, transactions, subscriptions) use the `/users/{userId}` path, ensuring path-based ownership.\n    *   Collaborative Data: Not explicitly required by the current scope.\n    *   Global Roles: Not explicitly required by the current scope.\n*   **QAPs Support:**\n    *   List operations are secured by the structural segregation. For example, listing feedback is done within the `/users/{userId}/feedback` collection, ensuring that only the authorized user's feedback is listed.\n    *   The messes collection supports secure geoqueries because it resides at the root, and all documents share the same security requirements.\n*   **Real-time Geoquery Support:** The `Mess` entity includes `latitude` and `longitude` for direct geoquery support via Firebase's native geoqueries or GeoFire. This approach enables real-time mess discovery within a specified radius.\n*   **Scalability & Mobile Friendliness:** This data structure avoids complex queries by denormalizing data.  This flat structure improves query performance, especially crucial for mobile applications."
+  }
+}
