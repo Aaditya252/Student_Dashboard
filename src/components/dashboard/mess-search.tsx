@@ -32,7 +32,7 @@ export function MessSearch() {
     setTimeout(() => setIsSearching(false), 1000);
   };
 
-  const isApiKeyMissing = !MAPS_API_KEY || MAPS_API_KEY === 'YOUR_API_KEY_HERE';
+  const isApiKeyMissing = !MAPS_API_KEY || MAPS_API_KEY === 'REPLACE_WITH_YOUR_REAL_API_KEY';
 
   return (
     <Card className="backdrop-blur-sm bg-card/80">
