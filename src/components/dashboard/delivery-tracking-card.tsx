@@ -6,7 +6,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Truck } from "lucide-react";
+import { Search, Truck } from "lucide-react";
+import { Input } from "../ui/input";
+import { Button } from "../ui/button";
 
 
 export function DeliveryTrackingCard() {
@@ -15,7 +17,7 @@ export function DeliveryTrackingCard() {
     <Card className="backdrop-blur-sm bg-card/80">
       <CardHeader>
         <CardTitle>Delivery Tracking</CardTitle>
-        <CardDescription>Your tiffin is on the way!</CardDescription>
+        <CardDescription>Your tiffin is on the way! Or find a mess near you.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex items-center gap-4">
@@ -27,6 +29,13 @@ export function DeliveryTrackingCard() {
                 </p>
                 <Progress value={75} className="mt-1 h-2" />
             </div>
+        </div>
+        <div className="relative">
+          <Input placeholder="Search for a location..." className="pr-10" />
+          <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8">
+            <Search className="size-4" />
+            <span className="sr-only">Search</span>
+          </Button>
         </div>
         <div className="aspect-video w-full rounded-lg overflow-hidden border">
           <iframe
