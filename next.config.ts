@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: true,
   },
   env: {
-    NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: "YOUR_API_KEY_HERE",
+    NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: "REPLACE_WITH_YOUR_REAL_API_KEY",
   },
   images: {
     remotePatterns: [
